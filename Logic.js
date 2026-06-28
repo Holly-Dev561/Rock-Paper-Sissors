@@ -1,5 +1,5 @@
-//let humanScore = 0;
-//let computerScore = 0;
+let humanScore = 0;
+let computerScore = 0;
 
 function getComputerChoice() {
     let rnd = Math.random();
@@ -15,7 +15,9 @@ function getComputerChoice() {
 
 }
 
-function getHumanChoice() {
+//written input method to get human Score
+
+/*function getHumanChoice() {
     let nonValidResponse = true;
     while (nonValidResponse) {
         nonValidResponse = false;
@@ -34,41 +36,91 @@ function getHumanChoice() {
             nonValidResponse = true;
         }
     }
-}
-/*
+}*/
+
+//Some code that I forgot about and DEFENITLY DOESN'T MATTER (I think it chooses whether the pcu or player wins?)
+
+const gameResults = document.querySelector("#game-results");
+const scoreBoard = document.createElement("div");
+scoreBoard.textContent = "Score: 0-0"
+gameResults.appendChild(scoreBoard);
+
 function playRound(humanChoice, computerChoice) {
+    const result = document.createElement("div");
     if (humanChoice === computerChoice) {
-        alert("Tie");
+        result.textContent = "tie";
     }
     //Human winning conditions
     else if ((humanChoice === "Rock") && (computerChoice === "Scissors")) {
-        alert("YOU WIN!!! " + humanChoice + " beats " + computerChoice);
+        result.textContent = "YOU WIN!!! " + humanChoice + " beats " + computerChoice;
         humanScore++;
     }
     else if ((humanChoice === "Paper") && (computerChoice === "Rock")) {
-        alert("YOU WIN!!! " + humanChoice + " beats " + computerChoice);
+        result.textContent = "YOU WIN!!! " + humanChoice + " beats " + computerChoice;
         humanScore++;
     }
     else if ((humanChoice === "Scissors") && (computerChoice === "Paper")) {
-        alert("YOU WIN!!! " + humanChoice + " beats " + computerChoice)
+        result.textContent = "YOU WIN!!! " + humanChoice + " beats " + computerChoice;
         humanScore++;
     }
     //Computer winning conditions
     else if ((humanChoice === "Scissors") && (computerChoice === "Rock")) {
-        alert("YOU LOSE >:( !!! " + computerChoice + " beats " + humanChoice);
+        result.textContent = "YOU LOSE >:( !!! " + computerChoice + " beats " + humanChoice;
         computerScore++;
     }
     else if ((humanChoice === "Rock") && (computerChoice === "Paper")) {
-        alert("YOU LOSE >:( !!! " + computerChoice + " beats " + humanChoice);
+        result.textContent = "YOU LOSE >:( !!! " + computerChoice + " beats " + humanChoice;
         computerScore++;
     }
     else if ((humanChoice === "Paper") && (computerChoice === "Scissors")) {
-        alert("YOU LOSE >:( !!! " + computerChoice + " beats " + humanChoice);
+        result.textContent = "YOU LOSE >:( !!! " + computerChoice + " beats " + humanChoice;
         computerScore++;
     }
+    scoreBoard.textContent = "Score: " + humanScore + "-" + computerScore;
+    gameResults.appendChild(result);
 
 }
-*/
+//setting values
+
+let buttonsContainer = document.querySelector("#buttons-container")
+let buttons = buttonsContainer.querySelectorAll(".choice-button");
+let resetButton = document.querySelector("#reset-button")
+let gameEnd = false;
+
+//Code for game reset
+
+resetButton.addEventListener("click", function () {
+    gameEnd = false;
+    computerScore = 0;
+    humanScore = 0;
+    scoreBoard.textContent = "Score: " + humanScore + "-" + computerScore;
+    gameResults.innerHTML = "";
+    gameResults.appendChild(scoreBoard);
+})
+
+//Code for the game calculation/result
+
+buttons.forEach(btn => {
+    btn.addEventListener("click", function () {
+
+
+        if (!gameEnd) {
+            playRound(btn.id, getComputerChoice());
+        }
+        if (humanScore === 5 || computerScore === 5) {
+            if (!gameEnd) {
+                if (humanScore === 5) alert("YOU WON!!!! :)))))");
+                else if (computerScore === 5) alert("YOU LOOOOOOOOSE!!!!!! >>>>:)")
+            }
+            gameEnd = true;
+
+        }
+    })
+    console.log(btn.id);
+})
+
+//Logic that plays 5 rounds
+/*
 function playGame() {
     let humanScore = 0;
     let computerScore = 0;
@@ -115,4 +167,6 @@ function playGame() {
     else { console.log("END OF THE GAME TIIIIIIIIIIIE"); }
 }
 
-playGame();
+playGame();*/
+
+
